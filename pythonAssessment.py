@@ -49,9 +49,11 @@ def calculate_average_word_length(text: str) -> float:
         print("Average word length: 0")
         return 0.0
     else:
-        total_characters = sum(len(word) for word in words)
+        total_characters = 0
+        for word in words:
+                total_characters += len(word)
         average_length = total_characters / len(words)
-        return float(average_length)
+        return average_length
 
 
 def count_paragraphs(text: str) -> int:
@@ -78,11 +80,12 @@ def count_sentences(text: str) -> int:
         print("Number of sentences: 1")
         return 1
     else:
-        sentences = [
-        sentence for sentence in re.split(r"[.!?]+", text.strip()) if sentence.strip()
-        ]
-        sentence_count = len(sentences) if sentences else 1
-        return sentence_count
+        raw_sentences = re.split(r"[.!?]+", text.strip())
+        sentence_count = 0
+        for sentence in raw_sentences:
+            if sentence.strip():
+                sentence_count += 1
+        return sentence_count if sentence_count > 0 else 1
 
 
 def main():
