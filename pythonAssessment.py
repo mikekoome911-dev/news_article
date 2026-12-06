@@ -12,7 +12,9 @@ def count_specific_word(text: str, search_word: str) -> int:
         words = re.findall(r"\b[a-zA-Z0-9]+\b", text.lower())
         target = search_word.strip().lower()
         count = words.count(target)
-        print(f"Occurrences of '{search_word}': {count}")
+        for word in words:
+            if word == target:
+                count += 1
         return count
 
     
@@ -30,7 +32,6 @@ def identify_most_common_word(text: str):
         return None
     else:
         most_common_word = Counter(words).most_common(1)[0][0]
-        print(f"Most common word: {most_common_word}")
         return most_common_word
 
 
@@ -50,8 +51,6 @@ def calculate_average_word_length(text: str) -> float:
     else:
         total_characters = sum(len(word) for word in words)
         average_length = total_characters / len(words)
-
-        print(f"Average word length: {average_length:.2f}")
         return float(average_length)
 
 
@@ -63,10 +62,11 @@ def count_paragraphs(text: str) -> int:
         print("Number of paragraphs: 1")
         return 1
     else:
-        paragraphs = [block for block in re.split(r"\n\s*\n", text.strip()) if block.strip()]
-        paragraph_count = len(paragraphs)
-
-        print(f"Number of paragraphs: {paragraph_count}")
+        blocks = re.split(r"\n\s*\n", text.strip())
+        paragraph_count = 0
+        for block in blocks:
+            if block.strip():
+                paragraph_count += 1
         return paragraph_count
 
 
@@ -82,8 +82,6 @@ def count_sentences(text: str) -> int:
         sentence for sentence in re.split(r"[.!?]+", text.strip()) if sentence.strip()
         ]
         sentence_count = len(sentences) if sentences else 1
-
-        print(f"Number of sentences: {sentence_count}")
         return sentence_count
 
 
@@ -108,12 +106,11 @@ def main():
             print("Please enter a valid non-empty word.")
 
     print("\n--- Text Analysis Results ---")
-    count_specific_word(article_text, search_word)
-    identify_most_common_word(article_text)
-    calculate_average_word_length(article_text)
-    count_paragraphs(article_text)
-    count_sentences(article_text)
-
+    print(f"Occurrences of '{search_word}': {count_specific_word(article_text, search_word)}")
+    print(f"Most common word: {identify_most_common_word(article_text)}")
+    print(f"Average word length: {calculate_average_word_length(article_text):.2f}")
+    print(f"Number of paragraphs: {count_paragraphs(article_text)}")
+    print(f"Number of sentences: {count_sentences(article_text)}")
 
 if __name__ == "__main__":
     main()
